@@ -35,6 +35,14 @@ class FlowTest {
         web.perform(get("/api/admin/members").header("Authorization",admin)).andExpect(status().isOk());
         String item=mapper.writeValueAsString(java.util.Map.of("title","Sample","status","Pending","amount",100));
         web.perform(post("/api/items").header("Authorization",user).contentType("application/json").content(item)).andExpect(status().isOk());
+        String edit=mapper.writeValueAsString(java.util.Map.of("title","Review","status","Paid","amount",12550,"customer","Demo customer","date","2027-01-15"));
+        web.perform(put("/api/items/1").header("Authorization",user).contentType("application/json").content(edit)).andExpect(status().isOk());
+        web.perform(get("/api/items").header("Authorization",user))
+            .andExpect(jsonPath("$[0].title").value("Review"))
+            .andExpect(jsonPath("$[0].stage").value("Paid"))
+            .andExpect(jsonPath("$[0].amount").value(12550))
+            .andExpect(jsonPath("$[0].customer").value("Demo customer"))
+            .andExpect(jsonPath("$[0].date").value("2027-01-15"));
         String other=login("other@example.test");
         web.perform(delete("/api/items/1").header("Authorization",other)).andExpect(status().isNotFound());
         web.perform(get("/api/items").header("Authorization",other)).andExpect(content().json("[]"));

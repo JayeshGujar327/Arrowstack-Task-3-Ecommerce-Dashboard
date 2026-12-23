@@ -1,0 +1,2 @@
+ALTER TABLE entries ADD COLUMN customer VARCHAR(100);
+ALTER TABLE entries ADD COLUMN order_date DATE;
