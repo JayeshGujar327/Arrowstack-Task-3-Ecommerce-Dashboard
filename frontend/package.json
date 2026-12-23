@@ -1,0 +1,13 @@
+{
+  "name": "orders",
+  "private": true,
+  "scripts": {
+    "build": "esbuild main.jsx --bundle --minify --outfile=../backend/src/main/resources/static/app.js",
+    "start": "npm run build && cd ../backend && mvn test && mvn spring-boot:run"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "esbuild": "^0.25.12"
+  }
+}
